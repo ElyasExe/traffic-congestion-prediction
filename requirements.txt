@@ -5,3 +5,8 @@ scikit-learn
 matplotlib
 seaborn
 joblib
+requests
+folium
+streamlit-folium
+shapely
+tzdata

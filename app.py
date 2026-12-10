@@ -14,9 +14,15 @@
  (opens automatically in your browser at http://localhost:8501)
 
  PAGES
-   1. Live Prediction  - sliders + dropdown -> Low / Medium / High
-                         with confidence, for any of the 5 models.
-   2. Data Mining      - maps the 11 required items to the exact
+   Manila live traffic (live_pages.py, needs a TomTom API key):
+   1. Live Traffic Map - TomTom live speeds on sampled Manila roads.
+   2. Route Finder     - live-traffic routes and alternatives.
+   3. Forecast         - persistence baseline + TomTom estimates; our
+                         own ML forecast is marked unavailable.
+   Course data mining project:
+   4. Congestion       - sliders + dropdown -> Low / Medium / High
+      Classifier         with confidence, for any of the 5 models.
+   5. Data Mining      - maps the 11 required items to the exact
       Pipeline           technique, dataset result and code location,
                          plus the live model comparison and the
                          figures produced by the pipeline script.
@@ -137,6 +143,8 @@ h1, h2, h3, h4 {{ color: var(--fg); font-family: var(--sans); letter-spacing: -0
   background: {NAVY}; border-color: {NAVY}; color: #FFFFFF;
 }}
 .stButton > button p, [data-testid="stFormSubmitButton"] button p {{ color: #FFFFFF; font-size: .95rem; }}
+.stButton > button:disabled {{ background: #E2E8F0; border-color: #E2E8F0; cursor: not-allowed; }}
+.stButton > button:disabled p {{ color: #64748B; }}
 button:focus-visible, [role="tab"]:focus-visible, label:has(input:focus-visible) {{
   outline: 2px solid var(--primary); outline-offset: 2px;
 }}
@@ -576,11 +584,15 @@ with st.sidebar:
     st.divider()
 
     st.markdown('<div class="side-label">Pages</div>', unsafe_allow_html=True)
-    page = st.radio("Navigation", ["Live Prediction", "Data Mining Pipeline"],
-                    label_visibility="collapsed")
+    page = st.radio("Navigation", ["Live Traffic Map", "Route Finder",
+                                   "Forecast", "Congestion Classifier",
+                                   "Data Mining Pipeline"],
+                    label_visibility="collapsed",
+                    captions=["Manila, live", "Manila, live", "Manila",
+                              "Course dataset", "Course dataset"])
 
     st.divider()
-    st.markdown('<div class="side-label">Prediction model</div>',
+    st.markdown('<div class="side-label">Classifier model (course dataset)</div>',
                 unsafe_allow_html=True)
     model_name = st.selectbox(
         "Classifier used for predictions",
@@ -596,14 +608,26 @@ with st.sidebar:
                 f'{sys_bundle["train_secs"]:.1f} s.</div>', unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------
-# PAGE 1: LIVE PREDICTION
+# PAGES 1-3: MANILA LIVE TRAFFIC (live_pages.py)
 # ---------------------------------------------------------------------
-if page == "Live Prediction":
+if page in ("Live Traffic Map", "Route Finder", "Forecast"):
+    import live_pages
+    {"Live Traffic Map": live_pages.render_live_map,
+     "Route Finder": live_pages.render_route_finder,
+     "Forecast": live_pages.render_forecast}[page](
+        page_header_html, kpi_row_html, section_html)
+
+# ---------------------------------------------------------------------
+# PAGE 4: CONGESTION CLASSIFIER (course dataset)
+# ---------------------------------------------------------------------
+elif page == "Congestion Classifier":
     st.markdown(page_header_html(
-        "Traffic Congestion Prediction System / Live Prediction",
-        "Live Congestion Prediction",
+        "Traffic Congestion Prediction System / Congestion Classifier",
+        "Congestion Classifier (course dataset)",
         "Set the road, environment, network and time conditions on the left, "
-        "then press <b>Predict Congestion Level</b>."), unsafe_allow_html=True)
+        "then press <b>Predict Congestion Level</b>. The models are trained on "
+        "the course dataset (no location or dates), so results describe that "
+        "dataset, not live Manila traffic."), unsafe_allow_html=True)
 
     st.markdown(kpi_row_html([
         ("Dataset records", f"{sys_bundle['rows']:,}", "after cleaning", True),
@@ -694,7 +718,7 @@ if page == "Live Prediction":
             st.markdown(placeholder_card_html(), unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------
-# PAGE 2: DATA MINING PIPELINE (defense page)
+# PAGE 5: DATA MINING PIPELINE (defense page)
 # ---------------------------------------------------------------------
 else:
     st.markdown(page_header_html(

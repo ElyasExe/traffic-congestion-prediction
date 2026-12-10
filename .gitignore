@@ -10,3 +10,7 @@ model_results.csv
 
 # Local backup of the pre-redesign app
 app_original_backup.py
+
+# Secrets (never commit the real key)
+.streamlit/secrets.toml
+.pytest_cache/

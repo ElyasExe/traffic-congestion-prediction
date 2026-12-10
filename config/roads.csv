@@ -1,0 +1,20 @@
+segment_id,road,direction,bearing_deg,latitude,longitude,osm_way_id,inside_manila,enabled,api_verified
+ESPANA-1,España Boulevard,Northeastbound,47,14.610714,120.994013,122607100,True,True,False
+ESPANA-2,España Boulevard,Southwestbound,227,14.610693,120.993824,96519725,True,True,False
+QUEZON-1,Quezon Boulevard,Southwestbound,236,14.595601,120.982031,1455771243,True,True,False
+QUEZON-2,Quezon Boulevard,Northeastbound,57,14.595517,120.982081,1455771244,True,True,False
+RIZAL-1,Rizal Avenue,Southbound,182,14.615912,120.982668,806249272,True,True,False
+RIZAL-2,Rizal Avenue,Northbound,2,14.616009,120.982757,806249273,True,True,False
+TAFT-1,Taft Avenue,Southeastbound,151,14.575332,120.988669,1285082465,True,True,False
+TAFT-2,Taft Avenue,Northwestbound,331,14.57544,120.988734,145658051,True,True,False
+ROXAS-1,Roxas Boulevard,Southeastbound,155,14.570877,120.981968,156307501,True,True,False
+ROXAS-2,Roxas Boulevard,Northwestbound,335,14.570945,120.982123,688143053,True,True,False
+RECTO-1,C. M. Recto Avenue,Eastbound,112,14.604516,120.978767,809883217,True,True,False
+RECTO-2,C. M. Recto Avenue,Westbound,292,14.604617,120.978795,150158645,True,True,False
+QUIRINO-1,Quirino Avenue,Southwestbound,218,14.576377,120.996385,1035321068,True,True,False
+QUIRINO-2,Quirino Avenue,Northeastbound,38,14.576247,120.996474,769206214,True,True,False
+LEGARDA-1,Legarda Street,Westbound,283,14.6008,120.995422,119883577,True,True,False
+LEGARDA-2,Legarda Street,Eastbound,110,14.60096,120.994657,310627474,True,True,False
+PEDROGIL-1,Pedro Gil Street,Both directions (two-way),90,14.578684,120.999167,1339414231,True,True,False
+ABADSANTOS-1,Abad Santos Avenue,Southbound,187,14.618193,120.977439,1078950984,True,True,False
+ABADSANTOS-2,Abad Santos Avenue,Northbound,7,14.618176,120.977574,421750122,True,True,False
